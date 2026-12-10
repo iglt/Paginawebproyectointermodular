@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquecloud · Tus datos, tu control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Index.css">
+</head>
+<body>
+  <div class="fondo" aria-hidden="true"><span></span><span></span></div>
+
+  <header id="cabecera">
+    <a href="#inicio" class="logo"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 24h15a6 6 0 0 0 .8-11.9A8 8 0 0 0 9.4 14 5 5 0 0 0 9 24z"/></svg>Maquecloud</a>
+    <nav>
+      <a href="#origen">Origen</a>
+      <a href="#funciones">Funciones</a>
+      <a href="#arquitectura">Arquitectura</a>
+      <a href="#plan">Desarrollo</a>
+      <a href="#materiales">Materiales</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#planes" class="nav-cta">Planes</a>
+    </nav>
+  </header>
+
+  <main>
+  <!-- PORTADA -->
+  <section class="portada" id="inicio">
+    <div>
+      <p class="estado"><i></i> Proyecto Intermodular · 2.º SMR</p>
+      <h1>Tu nube, tus reglas.</h1>
+      <p class="intro">Almacenamiento privado para particulares y empresas, con copias de seguridad y discos en espejo. Sabemos dónde está cada archivo porque el servidor lo tenemos nosotros.</p>
+      <div class="acciones">
+        <a class="boton" href="#planes">Ver los planes</a>
+        <a class="boton linea" href="#arquitectura">Ver la arquitectura</a>
+      </div>
+      <dl class="datos">
+        <div><dt>RAID 1</dt><dd>Con dos discos en espejo</dd></div>
+        <div><dt>24 h</dt><dd>Copia de seguridad automática cada 24 horas</dd></div>
+        <div><dt>HTTPS</dt><dd>Maquecloud usa una conexión cifrada</dd></div>
+      </dl>
+    </div>
+
+    <!-- Maqueta del panel de usuario -->
+    <div class="panel" aria-label="Vista previa del panel de Maquecloud">
+      <div class="panel-barra"><b></b><b></b><b></b><span>maquecloud.es/mis-archivos</span></div>
+      <div class="panel-cuerpo">
+        <div class="uso">
+          <div><strong>167 GB</strong> de 250 GB</div>
+          <div class="medidor"><i style="--p:64%"></i></div>
+        </div>
+        <ul class="archivos">
+          <li><span class="ico doc"></span>Proyecto_intermodular.pdf<em>4,2 MB</em></li>
+          <li><span class="ico img"></span>cisco_1.pkt<em>1,1 GB</em></li>
+          <li><span class="ico hoja"></span>aplof_excel.xlsx<em>860 KB</em></li>
+          <li class="subiendo"><span class="ico doc"></span>Copia_servidor.tar<em>subiendo…</em><s></s></li>
+        </ul>
+        <div class="panel-pie"><span><i></i> NAS en RAID 1 · Comprobado</span><span>Última copia 00:00</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORIGEN -->
+  <section id="origen" class="bloque aparece">
+    <div class="titulo">
+      <h2>¿Cómo surgió la idea?</h2>
+      <p>Un problema que probablemente todos hemos vivido o vamos a vivir.</p>
+    </div>
+    <div class="dos-col">
+      <p>Un pendrive que se corrompe, un archivo borrado sin querer, una copia que nadie hizo. Muchas empresas pequeñas y particulares guardan sus datos en servicios externos sin saber dónde están ni quién puede verlos.</p>
+      <p>Así que decidimos montar nuestra propia nube: fácil de usar, con copias automáticas y con un hardware que controlamos en su totalidad. Es la forma de unir en un proyecto real lo aprendido en redes, sistemas, seguridad y servicios.</p>
+    </div>
+  </section>
+
+  <!-- FUNCIONES -->
+  <section id="funciones" class="bloque aparece">
+    <div class="titulo">
+      <h2>Lo que puedes hacer</h2>
+      <p>Todo desde el navegador, sin instalar nada.</p>
+    </div>
+    <div class="rejilla">
+      <article class="tarjeta"><h3>Cuenta propia</h3><p>Registro e inicio de sesión con usuarios guardados en la base de datos.</p></article>
+      <article class="tarjeta"><h3>Carpetas privadas</h3><p>Cada usuario tiene su espacio y solo ve sus archivos.</p></article>
+      <article class="tarjeta"><h3>Subir y descargar</h3><p>Cualquier tipo de archivo, desde el ordenador o el móvil.</p></article>
+      <article class="tarjeta"><h3>Permisos</h3><p>Control de quién accede a qué.</p></article>
+      <article class="tarjeta"><h3>Cuotas</h3><p>Espacio limitado por plan para que el sistema no se sature. (ficticio)</p></article>
+      <article class="tarjeta"><h3>Recuperación</h3><p>Copias diarias en un disco externo para volver atrás en caso de que ocurra algun problema.</p></article>
+    </div>
+  </section>
+
+  <!-- ARQUITECTURA -->
+  <section id="arquitectura" class="bloque aparece">
+    <div class="titulo">
+      <h2>Arquitectura</h2>
+      <p>El recorrido de cada archivo, de tu navegador al disco de respaldo.</p>
+    </div>
+    <div class="flujo">
+      <div class="nodo"><small>Acceso</small><h3>Cliente</h3><p>Navegador web por HTTPS</p></div>
+      <div class="nodo"><small>Procesamiento</small><h3>Servidor</h3><p>Linux, Apache y backend en Python</p></div>
+      <div class="nodo"><small>Datos</small><h3>MySQL</h3><p>Usuarios, permisos</p></div>
+      <div class="nodo"><small>Almacenamiento</small><h3>NAS</h3><p>RAID 1 + disco externo de copias</p></div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="bloque aparece">
+    <div class="titulo">
+      <h2>Cómo lo vamos a hacer</h2>
+      <p>Seis fases, de la idea a la demo final.</p>
+    </div>
+    <ol class="linea-tiempo">
+      <li><h3>Planificación</h3><p>Requisitos, reparto de tareas y presupuesto.</p></li>
+      <li><h3>Hardware</h3><p>Montaje del NAS, discos en RAID 1 y conexión a la red.</p></li>
+      <li><h3>Servidor y base de datos</h3><p>Linux Server, Apache y SQL con usuarios.</p></li>
+      <li><h3>Aplicación web</h3><p>Backend en Python e interfaz para gestionar archivos.</p></li>
+      <li><h3>Seguridad y copias</h3><p>HTTPS, permisos y copia diaria al disco externo.</p></li>
+      <li><h3>Pruebas y presentación</h3><p>Pruebas con usuarios, corrección de fallos y demo.</p></li>
+    </ol>
+  </section>
+
+  <!-- MATERIALES -->
+  <section id="materiales" class="bloque aparece">
+    <div class="titulo">
+      <h2>Materiales</h2>
+      <p>Lo que necesitamos para ponerlo en marcha.</p>
+    </div>
+    <div class="dos-col">
+      <div class="lista"><h3>Hardware</h3><ul>
+        <li>NAS</li><li>Dos discos duros iguales (RAID 1)</li><li>Disco externo para copias</li>
+        <li>Equipo para el servidor Linux</li><li>Router, switch y cableado</li><li>SAI para prevención de cortes de luz</li></ul></div>
+      <div class="lista"><h3>Software</h3><ul>
+        <li>Ubuntu Server</li><li>Apache</li><li>Python</li><li>MySQL</li>
+        <li>Certificado SSL</li><li>Copias programadas</li></ul></div>
+    </div>
+  </section>
+
+  <!-- PLANES -->
+  <section id="planes" class="bloque aparece">
+    <div class="titulo">
+      <h2>Planes</h2>
+      <p>Todos incluyen un mes de prueba gratis. [Ficticio]</p>
+    </div>
+    <div class="planes">
+      <article class="plan"><h3>Personal</h3><p class="cifra">100 GB</p><p class="precio">4,99 €<small>/mes</small></p><p>Primer mes gratis</p></article>
+      <article class="plan top"><span class="sello">Más elegido</span><h3>Pro</h3><p class="cifra">500 GB</p><p class="precio">15,99 €<small>/mes</small></p><p>Para uso intensivo</p></article>
+      <article class="plan"><h3>Equipos</h3><p class="cifra">1 TB</p><p class="precio">25,99 €<small>/usuario/mes</small></p><p>Espacio compartido</p></article>
+      <article class="plan"><h3>Empresa</h3><p class="cifra">A medida</p><p class="precio">Consultar</p><p>Almacenamiento pactado</p></article>
+    </div>
+  </section>
+
+  <!-- EQUIPO -->
+  <section id="equipo" class="bloque aparece">
+    <div class="titulo">
+      <h2>El equipo</h2>
+      <p>Formado por los alumnos de 2.º SMR del C.P.I.F.P Alan Turing</p>
+    </div>
+    <ul class="equipo">
+      <li><span>AF</span>Adrián Fernández</li>
+      <li><span>LM</span>Luis Miguel Galacho</li>
+      <li><span>JJ</span>Juan José Contreras</li>
+      <li><span>AM</span>Alejandro Martos</li>
+      <li><span>SB</span>Saddin Bentouil</li>
+    </ul>
+  </section>
+  </main>
+
+  <footer>
+    <a href="#inicio" class="logo">Maquecloud</a>
+    <p>Proyecto Intermodular · 2º SMR · C.P.I.F.P. Alan Turing · 2026</p>
+  </footer>
+
+  <script>
+    // Aparición al hacer scroll
+    const obs = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll('.aparece').forEach(s => obs.observe(s));
+    // Cabecera más compacta al bajar
+    addEventListener('scroll', () =>
+      document.getElementById('cabecera').classList.toggle('compacta', scrollY > 40));
+  </script>
+</body>
+</html>
